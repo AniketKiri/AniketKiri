@@ -1,6 +1,6 @@
 ## Hi, I'm Aniket Kiri
 
-I'm studying for an MSc in Data Science (Artificial Intelligence) at Newcastle University and work as a Research Assistant, building software for research projects. I work on machine learning systems end to end: data pipelines and models, and the APIs, apps and cloud infrastructure that put them in front of people.
+I have an MSc in Data Science (Artificial Intelligence) from Newcastle University, where I now work as a Research Assistant, building software for research projects. I work on machine learning systems end to end: data pipelines and models, and the APIs, apps and cloud infrastructure that put them in front of people.
 
 I'm looking for roles as an ML/AI engineer, data scientist or software engineer.
 
