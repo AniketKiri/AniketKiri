@@ -41,16 +41,27 @@ class AniketKiri:
 flowchart LR
     data["Data pipelines<br/>pandas · SQL · HPC"] --> models["Models<br/>PyTorch · scikit-learn · LLMs"]
     models --> evals["Evaluation<br/>calibration · Grad-CAM"]
+    models --> edge["Edge<br/>ONNX · OpenVINO · INT8"]
     evals --> api["APIs<br/>FastAPI · PostGIS"]
     api --> apps["Apps<br/>React Native · React"]
     api --> cloud["Cloud<br/>AWS · Terraform · Docker"]
     classDef teal fill:#087c78,stroke:#5fd0c6,stroke-width:2px,color:#ffffff
-    class data,models,evals,api,apps,cloud teal
+    class data,models,evals,edge,api,apps,cloud teal
 ```
 
 ## $ ls ./featured-work
 
 <table>
+<tr><td>
+
+**[HaulSight: catch recognition for fishing-vessel cameras](https://github.com/AniketKiri/haulsight)**<br/>
+<sub><code>object-detection</code> <code>edge-AI</code> <code>INT8</code> <code>privacy</code> · 3.3 MB model, about 2x faster on a laptop CPU · <a href="https://aniketkiri.github.io/haulsight/">website</a></sub>
+
+An independent proof of concept that turns on-board camera footage into a compact catch record, blurs detected crew and flags uncertain fish for human review. A YOLO26n detector compressed to INT8 is about 3 times smaller than its full-precision export. It scores 0.518 mAP50 on cameras seen in training and 0.348 on new ones (before compression); fine-tuning on 200 labelled frames raised new-camera mAP50 from 0.278 to 0.459 in a separate test. It uses public images and a simulated haul signal.
+
+<img src="https://img.shields.io/badge/PyTorch-087C78?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" /> <img src="https://img.shields.io/badge/Ultralytics_YOLO-087C78?style=flat-square" alt="Ultralytics YOLO" /> <img src="https://img.shields.io/badge/OpenVINO-087C78?style=flat-square" alt="OpenVINO" /> <img src="https://img.shields.io/badge/ONNX-087C78?style=flat-square&logo=onnx&logoColor=white" alt="ONNX" /> <img src="https://img.shields.io/badge/OpenCV-087C78?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" /> <img src="https://img.shields.io/badge/Docker-087C78?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+
+</td></tr>
 <tr><td>
 
 **[Explainable diabetic retinopathy grading](https://github.com/AniketKiri/dr-grading-xai)**<br/>
@@ -135,6 +146,7 @@ A reproducible pipeline that uses open-weight large language models, sentence em
 <summary><b>Full stack list</b></summary>
 
 - **ML/AI:** Python, PyTorch, torchvision, scikit-learn, open-weight LLMs, sentence embeddings, model calibration and explainability (Grad-CAM)
+- **Computer vision/Edge:** Ultralytics YOLO, ByteTrack, OpenCV, ONNX Runtime, OpenVINO, INT8 quantisation (NNCF)
 - **Backend:** FastAPI, PostgreSQL/PostGIS, Redis, Celery, REST APIs
 - **Mobile/Web:** React Native (Expo), TypeScript, React, Vite, Tailwind CSS, Gradio
 - **Cloud/DevOps:** AWS (EC2, S3, CloudFront, Cognito, ECR, SSM), Terraform, Docker, GitHub Actions, HPC clusters
