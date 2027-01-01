@@ -41,7 +41,7 @@ class AniketKiri:
 flowchart LR
     data["Data pipelines<br/>pandas · SQL · HPC"] --> models["Models<br/>PyTorch · scikit-learn · LLMs"]
     models --> evals["Evaluation<br/>calibration · Grad-CAM"]
-    evals --> api["APIs<br/>FastAPI · PostGIS"]
+    evals --> api["APIs<br/>FastAPI · PostgreSQL"]
     api --> apps["Apps<br/>React Native · React"]
     api --> cloud["Cloud<br/>AWS · Terraform · Docker"]
     classDef teal fill:#087c78,stroke:#5fd0c6,stroke-width:2px,color:#ffffff
@@ -51,6 +51,18 @@ flowchart LR
 ## $ ls ./featured-work
 
 <table>
+<tr><td>
+
+**[HaulSight](https://github.com/AniketKiri/haulsight)**<br/>
+<sub><code>vision</code> <code>object-detection</code> <code>INT8</code> <code>human-review</code> · mAP50 0.518 on known cameras, 0.348 on new ones</sub>
+
+Finds and names fish in recorded fishing-vessel video, and asks a person about the ones it isn't sure of. I tested it on cameras it had never seen, raised its score there from 0.278 to 0.459 with 200 labelled frames (on a separate test set), and compressed the model from 10.0 MB to 3.3 MB. Proof of concept on public data.
+
+[Website](https://aniketkiri.github.io/haulsight/) · [Trust Report](https://aniketkiri.github.io/haulsight/trust_report.html)
+
+<img src="https://img.shields.io/badge/PyTorch-087C78?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" /> <img src="https://img.shields.io/badge/OpenVINO-087C78?style=flat-square" alt="OpenVINO" /> <img src="https://img.shields.io/badge/OpenCV-087C78?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV" />
+
+</td></tr>
 <tr><td>
 
 **[Explainable diabetic retinopathy grading](https://github.com/AniketKiri/dr-grading-xai)**<br/>
@@ -64,9 +76,9 @@ Grades diabetic retinopathy into five levels from retinal photographs. It gives 
 <tr><td>
 
 **Multimodal retinal imaging (MSc dissertation)**<br/>
-<sub><code>multimodal-fusion</code> <code>OCT</code> <code>fundus</code> · glaucoma detection and age prediction</sub>
+<sub><code>multimodal-fusion</code> <code>OCT</code> <code>fundus</code> · retinal thickness and disease markers</sub>
 
-A dataset-agnostic framework that tests whether fusing OCT scans with fundus photographs beats either one alone, and which fusion strategy works best. It's benchmarked on glaucoma detection and age prediction.
+Compared five deep learning models on 1,161 paired OCT and fundus images from 87 patients. The OCT-only model reached R² 0.864 for retinal thickness, and no fusion model beat it after correcting for multiple tests.
 
 <img src="https://img.shields.io/badge/PyTorch-087C78?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
 
@@ -74,19 +86,19 @@ A dataset-agnostic framework that tests whether fusing OCT scans with fundus pho
 <tr><td>
 
 **Citizen-science mobile app (Research Assistant)**<br/>
-<sub><code>offline-first</code> <code>geospatial</code> <code>IaC</code> <code>CI/CD</code> · mobile app, API and cloud</sub>
+<sub><code>React Native</code> <code>AWS</code> <code>Terraform</code> <code>CI/CD</code> · mobile app and cloud</sub>
 
-Mobile and cloud engineering for a university citizen-science app: an offline-first mobile app with photo uploads, a geospatial API with background processing, and infrastructure as code with CI.
+Upgraded a university citizen-science app from Expo SDK 53 to 58, fixed photos that never reached the server, and fixed a crash when the release build opened. Set up its AWS test environment with Terraform and got the CI checks passing again.
 
-<img src="https://img.shields.io/badge/React_Native-087C78?style=flat-square&logo=react&logoColor=white" alt="React Native" /> <img src="https://img.shields.io/badge/TypeScript-087C78?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/FastAPI-087C78?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/PostgreSQL%2FPostGIS-087C78?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL/PostGIS" /> <img src="https://img.shields.io/badge/AWS-087C78?style=flat-square" alt="AWS" /> <img src="https://img.shields.io/badge/Terraform-087C78?style=flat-square&logo=terraform&logoColor=white" alt="Terraform" /> <img src="https://img.shields.io/badge/Docker-087C78?style=flat-square&logo=docker&logoColor=white" alt="Docker" /> <img src="https://img.shields.io/badge/GitHub_Actions-087C78?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+<img src="https://img.shields.io/badge/React_Native-087C78?style=flat-square&logo=react&logoColor=white" alt="React Native" /> <img src="https://img.shields.io/badge/TypeScript-087C78?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/FastAPI-087C78?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/PostgreSQL-087C78?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/AWS-087C78?style=flat-square" alt="AWS" /> <img src="https://img.shields.io/badge/Terraform-087C78?style=flat-square&logo=terraform&logoColor=white" alt="Terraform" /> <img src="https://img.shields.io/badge/Docker-087C78?style=flat-square&logo=docker&logoColor=white" alt="Docker" /> <img src="https://img.shields.io/badge/GitHub_Actions-087C78?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
 
 </td></tr>
 <tr><td>
 
 **LLM pipeline for research synthesis (Research Assistant)**<br/>
-<sub><code>LLMs</code> <code>embeddings</code> <code>active-learning</code> <code>HPC</code> · literature classification at scale</sub>
+<sub><code>LLMs</code> <code>vLLM</code> <code>HPC</code> <code>evaluation</code> · literature screening at scale</sub>
 
-A reproducible pipeline that uses open-weight large language models, sentence embeddings and active learning on a high-performance computing cluster to classify a large body of social-science literature by method and discipline.
+Ran and evaluated an LLM pipeline that screened about 47,000 research records, using 32-35B open-weight models served with vLLM on a university computing cluster. Also built and ran the full-text stage, which parsed 2,577 papers, and tested the models on 1,250 held-out records.
 
 <img src="https://img.shields.io/badge/Python-087C78?style=flat-square&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/Open--weight_LLMs-087C78?style=flat-square" alt="Open-weight LLMs" /> <img src="https://img.shields.io/badge/HPC-087C78?style=flat-square" alt="HPC" />
 
@@ -134,8 +146,8 @@ A reproducible pipeline that uses open-weight large language models, sentence em
 <details>
 <summary><b>Full stack list</b></summary>
 
-- **ML/AI:** Python, PyTorch, torchvision, scikit-learn, open-weight LLMs, sentence embeddings, model calibration and explainability (Grad-CAM)
-- **Backend:** FastAPI, PostgreSQL/PostGIS, Redis, Celery, REST APIs
+- **ML/AI:** Python, PyTorch, torchvision, scikit-learn, open-weight LLMs, model calibration and explainability (Grad-CAM)
+- **Backend:** FastAPI, PostgreSQL, Redis, Celery, REST APIs
 - **Mobile/Web:** React Native (Expo), TypeScript, React, Vite, Tailwind CSS, Gradio
 - **Cloud/DevOps:** AWS (EC2, S3, CloudFront, Cognito, ECR, SSM), Terraform, Docker, GitHub Actions, HPC clusters
 - **Data:** pandas, NumPy, SciPy, Matplotlib, Jupyter, SQL
